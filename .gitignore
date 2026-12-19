@@ -1,0 +1,18 @@
+# Django secrets
+ravision/settings.py
+
+# Python
+__pycache__/
+*.pyc
+
+# Environnements
+.env
+venv/
+.env/
+.vscode
+
+# Django
+db.sqlite3
+staticfiles/
+media/
+mediafiles/

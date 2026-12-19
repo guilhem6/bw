@@ -1,0 +1,424 @@
+{% block content %}
+{% load i18n %}
+
+
+{% if urls.game %}
+    <form method="post" action="{% if quizz%}{% url urls.game object.id%}{%elif object %}{% url urls.game urls.action object.id%}{% else %}{% url urls.game urls.action 0 %}{% endif %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-success" name="action" value="play"><i class="bi bi-play-fill"></i> {%trans "Play"%}</button>
+    </form>
+{% endif %}
+
+{% if not children %}
+{% if empty_message %}
+<br />
+<div class="info-warning"><i class="bi bi-info-circle"></i> {{ empty_message }}</div>
+<br />
+{% endif %}
+{% endif %}
+
+{% if chart %}
+
+<div id="chart-container">
+
+    {% if trophies %}
+        <div class="trophy-chest" style="width:140px">
+            <h3 style="color:white">Trophies</h3><br/>
+            <div class="trophy-row">
+                {% for trophy in trophies %}
+                    {% include 'quizz/object_content/trophy_display.html' %}
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+
+
+    {% include 'quizz/object_content/graph.html' %}
+
+    <form method="get" id="score-form" style="padding-top:40px">
+        <!-- Pourcentage -->
+        <input type="hidden" name="percentage" value="0">
+        <label for="percentage" id="label-percentage" class="btn label {% if request.GET.percentage in defaultvis %}label-white{% else %}label-grey{% endif %}">
+            {% trans "show in percent" %}</label>
+        <input type="checkbox" id="percentage" name="percentage" value="1"
+        {% if request.GET.percentage in defaultpercentage %}checked{% endif %}
+            onchange="submitFormAjax();toggleLabelColor('#label-percentage','label-white');">
+        <br />
+
+        <!-- Bonnes réponses sans indice -->
+        <input type="hidden" name="show_correct_without_hint" value="0">
+        <label for="show_correct_without_hint" id="label-cwo" class="btn label {% if request.GET.show_correct_without_hint in defaultvis %}label-navy{% else %}label-grey{% endif %}">{% trans "Good answers without hint" %}</label>
+        <input type="checkbox" id="show_correct_without_hint" name="show_correct_without_hint" value="1"
+            {% if request.GET.show_correct_without_hint in defaultvis %}checked{% endif %}
+            onchange="submitFormAjax();toggleLabelColor('#label-cwo','label-navy');">
+        <br />
+
+        <!-- Bonnes réponses avec indice -->
+        <input type="hidden" name="show_correct_with_hint" value="0">
+        <label for="show_correct_with_hint" id="label-cwi" class="btn label {% if request.GET.show_correct_with_hint in defaultvis %}label-blue{% else %}label-grey{% endif %}">{% trans "Good answers with hint" %}</label>
+        <input type="checkbox" id="show_correct_with_hint" name="show_correct_with_hint" value="1"
+            {% if request.GET.show_correct_with_hint in defaultvis %}checked{% endif %}
+            onchange="submitFormAjax();toggleLabelColor('#label-cwi','label-blue');">
+        <br />
+
+        <!-- Mauvaises réponses sans indice -->
+        <input type="hidden" name="show_incorrect_without_hint" value="0">
+        <label for="show_incorrect_without_hint" id="label-iwo" class="btn label {% if request.GET.show_incorrect_without_hint in defaultvis %}label-red{% else %}label-grey{% endif %}">{% trans "Wrong answers without hint" %}</label>
+        <input type="checkbox" id="show_incorrect_without_hint" name="show_incorrect_without_hint" value="1"
+            {% if request.GET.show_incorrect_without_hint in defaultvis %}checked{% endif %}
+            onchange="submitFormAjax();toggleLabelColor('#label-iwo','label-red');">
+        <br />
+
+        <!-- Mauvaises réponses avec indice -->
+        <input type="hidden" name="show_incorrect_with_hint" value="0">
+        <label for="show_incorrect_with_hint" id="label-iwi" class="btn label {% if request.GET.show_incorrect_with_hint in defaultvis %}label-orange{% else %}label-grey{% endif %}">{% trans "Wrong answers with hint" %}</label>
+        <input type="checkbox" id="show_incorrect_with_hint" name="show_incorrect_with_hint" value="1"
+            {% if request.GET.show_incorrect_with_hint in defaultvis %}checked{% endif %}
+            onchange="submitFormAjax();toggleLabelColor('#label-iwi','label-orange');">
+
+            <div class="accordion" id="filterAccordion5">
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="filterHeading5">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#filterCollapse5" aria-expanded="true" aria-controls="filterCollapse5">
+                            {%trans "Other options"%}
+                        </button>
+                    </h2>
+                    <div id="filterCollapse5" class="accordion-collapse collapse" aria-labelledby="filterHeading5" data-bs-parent="#filterAccordion5">
+                        <div class="accordion-body">
+                            <input type="hidden" name="with_ai_check" value="0">
+                            <label for="with_ai_check" id="label-wia" class="btn label {% if request.GET.with_ai_check in defaultvis %}label-white{% else %}label-grey{% endif %}">
+                                {% trans "show accept similar answers" %}</label>
+                            <input type="checkbox" id="with_ai_check" name="with_ai_check" value="1"
+                                {% if request.GET.with_ai_check in defaultvis %}checked{% endif %}
+                                onchange="submitFormAjax();toggleLabelColor('#label-wia','label-white');">
+                    
+                            <br />
+                            <input type="hidden" name="without_ai_check" value="0">
+                        <label for="without_ai_check" id="label-woa" class="btn label {% if request.GET.without_ai_check in defaultvis %}label-white{% else %}label-grey{% endif %}">
+                            {% trans "show exact answer" %}</label>
+                        <input type="checkbox" id="without_ai_check" name="without_ai_check" value="1"
+                            {% if request.GET.without_ai_check in defaultvis %}checked{% endif %}
+                            onchange="submitFormAjax();toggleLabelColor('#label-woa','label-white');">
+                    
+                            <br />
+                            <input type="hidden" name="without_timer" value="0">
+                        <label for="without_timer" id="label-wot" class="btn label {% if request.GET.without_timer in defaultvis %}label-white{% else %}label-grey{% endif %}">
+                            {% trans "show without timer" %}</label>
+                        <input type="checkbox" id="without_timer" name="without_timer" value="1"
+                            {% if request.GET.without_timer in defaultvis %}checked{% endif %}
+                            onchange="submitFormAjax();toggleLabelColor('#label-wot','label-white');">
+                        <br />
+                    
+                        <input type="hidden" name="s30_timer" value="0">
+                        <label for="s30_timer" id="label-30t" class="btn label {% if request.GET.s30_timer in defaultvis %}label-white{% else %}label-grey{% endif %}">
+                            {% trans "show with 30s timer" %}</label>
+                        <input type="checkbox" id="s30_timer" name="s30_timer" value="1"
+                            {% if request.GET.s30_timer in defaultvis %}checked{% endif %}
+                            onchange="submitFormAjax();toggleLabelColor('#label-30t','label-white');">
+                    
+                            <br />
+                    
+                            <input type="hidden" name="s60_timer" value="0">
+                            <label for="s60_timer" id="label-60t" class="btn label {% if request.GET.s60_timer in defaultvis %}label-white{% else %}label-grey{% endif %}">
+                                {% trans "show with 60s timer" %}</label>
+                            <input type="checkbox" id="s60_timer" name="s60_timer" value="1"
+                                {% if request.GET.s60_timer in defaultvis %}checked{% endif %}
+                                onchange="submitFormAjax();toggleLabelColor('#label-60t','label-white');">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        <br />
+        <br />
+    </form>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    submitFormAjax();
+});
+</script>
+
+{% endif %}
+
+
+
+{% if info %}
+<br />
+{% include 'quizz/object_content/info.html'%}
+{% endif %}
+
+{% if forms.filter %}
+<br />
+<div class="accordion" id="filterAccordion2">
+    <div class="accordion-item">
+        <h2 class="accordion-header" id="filterHeading2">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#filterCollapse2" aria-expanded="true" aria-controls="filterCollapse2">
+                <i class="bi bi-funnel"></i>&nbsp;{%if account%}Trophy filters{%else%}{%trans "Filters"%}{%endif%}
+            </button>
+        </h2>
+        <div id="filterCollapse2" class="accordion-collapse collapse" aria-labelledby="filterHeading2" data-bs-parent="#filterAccordion2">
+            <div class="accordion-body">
+                <form method="GET" action="{% if object.id %}{% url urls.action id=object.id%}{% else %}{% url urls.action %}{% endif %}">
+                    <table class="table">
+                        <tbody>
+                            {% for field in forms.filter %}
+                            <tr>
+                                <th>{{ field.label_tag }}</th>
+                                <td>{{ field }}</td>
+                            </tr>
+                            {% endfor %}
+                            <tr>
+                                <th></th>
+                                <td>
+                                    <button type="submit" class="btn btn-primary"><i class="bi bi-funnel-fill"></i> {%trans "Filter"%}</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<br />
+{% if not catalog and not current_games %}
+
+<div class="accordion" id="filterAccordion3">
+    <div class="accordion-item">
+        <h2 class="accordion-header" id="filterHeading3">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#filterCollapse3" aria-expanded="true" aria-controls="filterCollapse3">
+                <i class="bi bi-justify-left"></i>&nbsp;{%trans "Other actions"%}
+            </button>
+        </h2>
+        <div id="filterCollapse3" class="accordion-collapse collapse" aria-labelledby="filterHeading3" data-bs-parent="#filterAccordion3">
+            <div class="accordion-body">
+                {% if property and object.user == request.user %}
+                {% if forms.update %}
+                <h4><i class="bi bi-arrow-repeat"></i> {%trans "Update"%}</h4>
+                <table class="table">
+                    <tbody>
+                        <form method="POST" enctype="multipart/form-data">
+                            {% csrf_token %}
+                            {% for field in forms.update %}
+                            <tr>
+                                <th>{{ field.label_tag }}</th>
+                                <td>{{ field }}</td>
+                            </tr>
+                            {% endfor %}
+                            
+                            <tr>
+                                <th></th>
+                                <td>
+                                    <button type="submit" class="btn btn-primary" name="action" value="update"><i class="bi bi-arrow-repeat"></i> {% trans "Mettre à jour"%}</button>
+                                </td>
+                            </tr>
+                        </form>
+                    </tbody>
+                </table>
+                {% endif %}
+                {% if forms.add %}
+                {% include 'quizz/object_content/new_element.html' %}
+                {% endif %}
+
+                {% if export %}
+                <a href="{% url 'download_excel' object.id %}" class="btn btn-primary">
+                    <i class="bi bi-download"></i> {%trans "Download in an Excel file"%}
+                </a>
+                <br /><br />
+                {% endif %}
+
+                {% if generate %}
+                <a href="{% url 'generate_questions' object.id %}" class="btn btn-primary">
+                    <i class="bi bi-patch-question-fill"></i> {%trans "Generate questions"%}
+                </a>
+                <br /><br />
+                {% endif %}
+                
+                {%if urls.delete %}
+
+                <form method="post" action="{% url urls.delete object.id %}" id="deleteForm">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger" name="action" value="delete" onclick="return confirmDelete()"><i class="bi bi-trash3-fill"></i> Supprimer</button>
+                </form>
+                <br />
+                {% endif %}
+                {% elif urls.game and not urls.parent%}
+                {% include 'quizz/object_content/new_element.html' %}
+                {% endif %}
+
+                {% if account %}
+                <form method="POST">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-primary" name="action" value="logout"><i class="bi bi-box-arrow-left"></i> {%trans "Logout"%}</button>
+                    <br /><br />
+                    <button type="submit" class="btn btn-danger" name="action" value="delete" onclick="return confirmDelete()"><i class="bi bi-trash3-fill"></i> {%trans "Delete my account"%}</button>
+                </form>
+                {% endif %}
+                
+            </div>
+        </div>
+    </div>
+</div>
+<br />
+{% endif %}
+
+{%if account%}
+<br /><h3><i class="bi bi-trophy-fill"></i> {% trans "Trophies" %}</h3>
+{% endif %}
+
+{% if children %}
+<table class="table">
+    <thead>
+        <tr>
+            {% for field, label in fields.items %}
+            <th>{%if not account and not field == 'liked' and not field == 'discarded' and not field == 'image' and not field == 'trophies' and not field == 'owner' %}
+                <a style="text-decoration:none" href="?sort_by={{ field }}&order={% if sort_by == field %}{% if order == 'desc' %}asc{% else %}desc{% endif %}{% else %}asc{% endif %}&children_per_page={{children_per_page}}">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-sort-down{% if sort_by == field %} {% if order == 'desc' %}rotate180{% endif %}{% endif %}" viewBox="0 0 16 16">
+                        <path d="M3.5 2.5a.5.5 0 0 0-1 0v8.793l-1.146-1.147a.5.5 0 0 0-.708.708l2 1.999.007.007a.497.497 0 0 0 .7-.006l2-2a.5.5 0 0 0-.707-.708L3.5 11.293zm3.5 1a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5M7.5 6a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1zm0 3a.5.5 0 0 0 0 1h3a.5.5 0 0 0 0-1zm0 3a.5.5 0 0 0 0 1h1a.5.5 0 0 0 0-1z"/>
+                    </svg>
+                 {{ label }}</a>
+                 {%else%}{{label}}{%endif%}
+            </th>
+            {% endfor %}
+        </tr>
+    </thead>
+    <tbody>
+        {% for object in children %}
+        {%if account%}
+        <tr class="object-row" data-url="{% url 'trophy' object.topic_type object.trophy_id %}">
+        {%else%}
+        <tr class="object-row" data-url="{% url urls.child id=object.id%}">
+            {%endif%}
+            {%if catalog%}
+            {% with object.as_dict_2 as dict%}
+            {% include 'quizz/object_content/fill_row.html' %}
+            {% endwith %}
+            {% else %}
+            {% with object.as_dict as dict%}
+            {% include 'quizz/object_content/fill_row.html' %}
+            {% endwith %}
+            {% endif%}
+        
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endif %}
+
+
+<!-- Affichage des boutons de pagination -->
+{% if children %}
+<div class="pagination">
+    <span class="step-links">
+        {% if children.has_previous %}
+            <a href="?page=1{% if forms.filter.is_bound %}&{{ forms.filter.as_url }}{% endif %}{% if children_per_page %}&children_per_page={{ children_per_page }}{% endif %}&sort_by={{sort_by}}&order={{order}}" class="btn btn-secondary">&laquo; Première</a>
+            <a href="?page={{ children.previous_page_number }}{% if forms.filter.is_bound %}&{{ forms.filter.as_url }}{% endif %}{% if children_per_page %}&children_per_page={{ children_per_page }}{% endif %}&sort_by={{sort_by}}&order={{order}}" class="btn btn-secondary">Précédente</a>
+        {% endif %}
+
+        <span class="current">
+            {%trans "Page"%} {{ children.number }} {%trans "-page- of"%} {{ children.paginator.num_pages }}
+        </span>
+
+        {% if children.has_next %}
+            <a href="?page={{ children.next_page_number }}{% if forms.filter.is_bound %}&{{ forms.filter.as_url }}{% endif %}{% if children_per_page %}&children_per_page={{ children_per_page }}{% endif %}&sort_by={{sort_by}}&order={{order}}" class="btn btn-secondary">Suivante</a>
+            <a href="?page={{ children.paginator.num_pages }}{% if forms.filter.is_bound %}&{{ forms.filter.as_url }}{% endif %}{% if children_per_page %}&children_per_page={{ children_per_page }}{% endif %}&sort_by={{sort_by}}&order={{order}}" class="btn btn-secondary">Dernière &raquo;</a>
+        {% endif %}
+    </span>
+</div>
+<br />
+
+<form method="get" action="{% if object.id %}{% url urls.action id=object.id%}{% else %}{% url urls.action %}{% endif %}">
+    <label for="children_per_page">{%trans "Number of displayed elements"%} :</label>
+    <select name="children_per_page" id="children_per_page">
+        {% for option in amounts_of_children %}
+            <option value="{{ option }}" {% if children_per_page == option %} selected {% endif %}>{{ option }}</option>
+        {% endfor %}
+    </select>
+    <button type="submit" class="btn btn-primary">{%trans "Apply"%}</button>
+</form>
+
+
+<br />
+{% endif %}
+
+<script>
+
+  document.querySelectorAll('.like-quizz-2').forEach(btn => {
+  var csrfToken = '{{ csrf_token }}';
+  btn.addEventListener('click', async (e) => {
+    e.stopPropagation();
+
+    const response = await fetch(btn.dataset.url, {
+      method: 'POST',
+      headers: {'X-CSRFToken': csrfToken,
+                'X-Requested-With': 'XMLHttpRequest'
+      },
+    });
+
+    const data = await response.json();
+
+    const icon = btn.querySelector('i');
+    console.log(data);
+    console.log(data.liked);
+    // ❤️ Changer le cœur
+    if (data.liked) {
+      icon.classList.remove('bi-heart');
+      icon.classList.add('bi-heart-fill');
+      icon.style.color = 'pink';
+    } else {
+      icon.classList.remove('bi-heart-fill');
+      icon.classList.add('bi-heart');
+      icon.style.color = '';
+    }
+});})
+
+
+
+document.querySelectorAll('.discard-quizz-2').forEach(btn => {
+  var csrfToken = '{{ csrf_token }}';
+  btn.addEventListener('click', async (e) => {
+    console.log("discard clicked");
+    e.stopPropagation();
+
+
+    try {
+      const response = await fetch(btn.dataset.url, {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: {
+          'X-CSRFToken': csrfToken,
+                'X-Requested-With': 'XMLHttpRequest'
+        },
+      });
+
+      if (!response.ok) throw new Error("Erreur serveur");
+
+      const data = await response.json();
+    const icon = btn.querySelector('i');
+      console.log(data);
+    // Changer la croix
+    if (data.discarded) {
+      icon.classList.remove('bi-x-circle');
+      icon.classList.add('bi-x-circle-fill');
+      icon.style.color = 'red';
+    } else {
+      icon.classList.remove('bi-x-circle-fill');
+      icon.classList.add('bi-x-circle');
+      icon.style.color = '';
+    }
+
+    } catch (err) {
+      console.error(err);
+    }
+  });
+});
+
+
+</script>
+
+{% endblock %}

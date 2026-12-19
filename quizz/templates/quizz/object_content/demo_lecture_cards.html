@@ -1,0 +1,54 @@
+
+    {% load i18n %}
+    {% for demo_lecture in demo_lectures %}
+    <div class="quizz-display lecture-card {% for tag in demo_lecture.tags %}tag-{{tag.id}} {% endfor %}" data-url="{% url 'quick_start' demo_lecture.lecture.id %}" >
+
+        <i class="bi bi-play-fill"></i>
+        {{ demo_lecture.lecture.name }}
+        &nbsp<img class="language-flag" src="{{ demo_lecture.lecture.subject.language.flag.url }}" alt="Flag image"/><br />
+        <i style="font-weight: 100;">{% trans "from " %}<a href="{% url 'subject' demo_lecture.lecture.subject.id %}">{{demo_lecture.lecture.subject.name}}</a></i>
+        <br />
+        {% if demo_lecture.lecture.image %}
+        <br />
+        <img src="{{ demo_lecture.lecture.image.url }}" alt="Lecture image" class="demo-image">
+        {% endif %}
+        <div class="trophy-row">
+        {% with demo_lecture.first_trophy as trophy %}
+        {% if trophy %}
+            {% include 'quizz/object_content/trophy_display.html' %}
+        {% else %}
+            {% include 'quizz/object_content/empty_trophy_display.html' %}
+            {% endif %}
+        {% endwith %}
+        </div>
+        
+        <form style="display:none;">
+          {% csrf_token %}
+          </form>
+        <div class="like-quizz" id="like-{{ demo_lecture.lecture.id }}" data-url="{% url 'toggle_like' 'lecture' demo_lecture.lecture.id %}">
+        {% if demo_lecture.liked %}
+          <i class="bi bi-heart-fill" style="color:pink"></i>
+        {% else %}
+          <i class="bi bi-heart"></i>
+        {% endif %}
+        </div>
+        
+        <div class="discard-quizz" id="discard-{{ demo_lecture.lecture.id }}" data-url="{% url 'toggle_discard' 'lecture' demo_lecture.lecture.id %}">
+            {% if demo_lecture.discarded %}
+            <i class="bi bi-x-circle-fill" style="color:red"></i>
+            {% else %}
+            <i class="bi bi-x-circle"></i>
+            {% endif %}
+        </div>
+        
+    </div>
+
+    {% endfor %}
+  
+    
+  
+  <br /><br />
+  {% if there_are_more %}
+  <div class="btn btn-primary" id="load-more" data-url="{% url 'index' %}">{% trans "Load more" %}
+  </div>
+  {% endif %}

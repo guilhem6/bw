@@ -1,0 +1,14 @@
+{% extends 'quizz/base.html' %}
+{% load i18n %}
+{% block content %}
+
+<h2><i class="bi bi-check-square"></i> {%trans "Attempt"%}<br/></h2>
+<h3><a href="{% url 'subject' object.question.lecture.subject.id %}">{{object.question.lecture.subject.name}}</a>&nbsp;<i class="bi bi-arrow-right-short"></i>
+<a href="{% url 'lecture' object.question.lecture.id %}">{{object.question.lecture.name}}</a>&nbsp;<i class="bi bi-arrow-right-short"></i> 
+<a href="{% url 'question' object.question.id %}">{{object.question.question}}</a>&nbsp;<i class="bi bi-arrow-right-short"></i>
+<a href="{% url 'test' object.id %}">{{object.id}}</a></h3>
+
+
+{% include 'quizz/object.html' %}
+
+{% endblock %}

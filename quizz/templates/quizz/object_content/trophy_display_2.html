@@ -1,0 +1,15 @@
+{% load static %}
+
+{% if trophy.trophy and not trophy.improvement %}
+{% if trophy.trophy.mode.animal.is_lecture %}
+<a class="trophy-link" href="{% url 'trophy' 'lecture' trophy.trophy.id%}">
+{% else %}
+<a class="trophy-link" href="{% url 'trophy' 'subject' trophy.trophy.id%}">
+{% endif %}
+{% endif %}
+<div class="svg-container small-container">
+    {% include 'quizz/object_content/base_trophy_display.html' %}
+</div>
+{% if trophy.trophy and not trophy.improvement%}
+</a>
+{% endif %}

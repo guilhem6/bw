@@ -1,0 +1,41 @@
+{% extends 'quizz/base.html' %}
+{% load i18n %}
+{% block content %}
+
+
+
+{% with trophy_root as trophy %}
+
+<h2><i class="bi bi-trophy-fill"></i> {% trans "Trophy" %}</h2>
+<h3>{% if trophy.trophy.mode.user %}{{trophy.trophy.mode.user.username}}{% else %}Anonymous user{% endif %}'s
+{% if trophy.trophy.mode.animal.is_lecture %}
+<span style="text-transform: capitalize;">{{trophy.trophy.mode}}</span> for <a href="{% url 'lecture' trophy.trophy.lecture.id %}" style="text-decoration: none;">{{trophy.trophy.lecture}}</a>
+{% else %}
+<span style="text-transform: capitalize;">{{trophy.trophy.mode}}</span> for <a href="{% url 'subject' trophy.trophy.subject.id %}" style="text-decoration: none;">{{trophy.trophy.subject}}</a>
+{% endif %}
+</h3>
+<div class="trophy-chest" style="width:290px">
+    <div class="glowy">
+{% include 'quizz/object_content/trophy_display_bigger.html' %}
+</div>
+</div>
+{%endwith%}
+{% if request.user == trophy_root.trophy.mode.user %}
+{% if trophy_root %}
+    <button class="btn-secondary btn" id="shareBtn" onclick="shareTrophy('{{trophy_root.trophy.id}}','{{trophy_root.trophy.mode}}','{{trophy_root.trophy.lecture.name}}','lecture')"><i class="bi bi-share-fill"></i>&nbsp;{% trans "Share your trophy!" %}</button>
+    {% if trophy_root.trophy.mode.current %}
+    <br/><br/>
+    {% include 'quizz/object_content/trophy_map.html' %}
+    {% endif %}
+{% endif %}
+<br/>
+{% include 'quizz/object_content/trophy_improvements.html'%}
+<br/>
+
+{% else %}
+    {% if trophy_root.trophy.mode.animal.is_lecture %}
+        <a class="btn-success btn" href="{% url 'quick_start' trophy_root.trophy.lecture.id %}"><i class="bi bi-play-fill"></i>&nbsp;{% trans "Play as well!" %}</button></a>
+    {% endif %}
+{% endif %}
+<br/>
+{% endblock %}

@@ -1,0 +1,6 @@
+<button class="btn btn-secondary tag-btn"  data-tag-id="{{ tag.id }}">
+    {% if tag.icon %}
+        <img class="svg-tag" src="{{ tag.icon.url }}" alt="{{ tag.name }}" width="32">
+    {% endif %}
+    {{ tag.name }}
+</button>

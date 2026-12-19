@@ -1,0 +1,21 @@
+{% load i18n %}
+<h4><i class="bi bi-plus-circle"></i> {% trans "Add a new element" %}</h4>
+<table class="table">
+    <tbody>
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            {% for field in forms.add %}
+            <tr>
+                <th>{{ field.label_tag }}</th>
+                <td>{{ field }}</td>
+            </tr>
+            {% endfor %}
+            <tr>
+                <th></th>
+                <td>
+                    <button type="submit" class="btn btn-primary" name="action" value="add"><i class="bi bi-plus-circle-fill"></i> {% trans "Add" %}</button>
+                </td>
+            </tr>
+        </form>
+    </tbody>
+</table>

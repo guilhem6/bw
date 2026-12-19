@@ -1,0 +1,28 @@
+{% for key, value in dict.items %}
+
+<td>{% if key == 'trophies' %}
+    <div class="trophy-row">{% for trophy in object.trophies %}
+    {% include 'quizz/object_content/trophy_display_2.html' %}
+{% endfor %}</div>
+{% elif key == 'liked' %}<div class='like-quizz-2' id="like-{{ object.id }}" data-url="{% url 'toggle_like' urls.child object.id %}">
+{% if object.liked %}<i class="bi bi-heart-fill" style="color:pink"></i></div>
+        {% else %}
+          <i class="bi bi-heart"></i>
+        </div>{% endif %}
+{% elif key == 'discarded' %}
+<div class='discard-quizz-2' id="discard-{{ object.id }}" data-url="{% url 'toggle_discard' urls.child object.id %}">
+    {% if object.discarded %}
+    <i class="bi bi-x-circle-fill" style="color:red"></i></div>
+    {% else %}
+    <i class="bi bi-x-circle"></i></div>
+    {% endif %}
+{% elif key == 'image' %}
+{% if object.image %}
+<img src="{{ object.image.url }}" class="topic-image">
+{% endif %}
+
+{% else %}
+{{ value|default:"<span style='color: darkred;font-weight: bold;'>?</span>" }}
+{% endif %}</td>
+{% endfor %}
+

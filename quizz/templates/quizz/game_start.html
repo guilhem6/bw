@@ -1,0 +1,122 @@
+{% extends 'quizz/base.html' %}
+{% load i18n %}
+{% block content %}
+<h2><i class="bi bi-play-fill"></i>{% trans "Let's play!" %}</h2>
+<h3>{{quizz_title}}</h3>
+
+
+
+<form method="post">
+    {% csrf_token %}
+    <table class="table">
+        <tbody>
+            {% for field in form %}
+            <tr>
+                <th style="width:20%">{{ field.label_tag }}</th>
+                <td>{{ field|safe }}</td>
+            </tr>
+            {% endfor %}
+           
+            <!--<tr>
+                <th></th>
+                <td>
+                    <button type="submit" name="action" value="save" class="btn btn-secondary">{%trans "Create"%}</button>
+                </td>
+            </tr>-->
+            <tr>
+                <th></th>
+                <td>
+                    <button type="submit" name="action" value="save_and_play" class="btn btn-success">{%trans "Create and play"%}</button>
+                    {% include "quizz/object_content/random_game.html" %}
+                </td>
+            </tr>
+             <tr>
+                <th>{% trans "You can reach those trophies:" %}</th>
+                <td>
+                    <!-- Conteneur de l'image avec le bandeau de chargement -->
+                    <div class="trophy-row expected-trophies position-relative">
+                        {% if expected_trophies %}
+                            {% for trophy in expected_trophies %}
+                                {% include 'quizz/object_content/trophy_display_2.html' %}
+                            {% endfor %}
+                        {% endif %}
+                    </div>
+
+                    
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</form>
+
+{% if trophies %}
+<div class='trophy-chest' style="width: 50%">
+<h3 style="color:white">{% trans "Trophies you already have" %}</h3>
+
+<div class="trophy-row">{% for trophy in trophies %}
+    {% include 'quizz/object_content/trophy_display.html' %}
+{% endfor %}</div>
+</div>
+{% endif %}
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const form = document.querySelector('form');
+        const trophyContainer = document.querySelector('.expected-trophies');
+        //const loadingOverlay = document.getElementById('loading-overlay');
+    
+        // Tous les champs sauf quizz_name
+        const inputsToWatch = form.querySelectorAll('[name=max_questions], [name=mode], [name=hints], [name=sim_answers], [name=timer]');
+    
+        inputsToWatch.forEach(input => {
+            
+
+
+            input.addEventListener('change', function () {
+                
+                const formData = new FormData(form);
+                formData.append('total_size', "{{total_size}}");
+                formData.append('object_type', "{{object_type}}");
+                formData.append('topic_id', "{{topic_id}}");
+                fetch("{% url 'update_expected_trophies' %}", {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRFToken': formData.get('csrfmiddlewaretoken'),
+                    },
+                    body: formData
+                })
+                .then(response => response.text())
+                .then(html => {
+                    trophyContainer.innerHTML = html;
+                    const trophyContainers = document.querySelectorAll('.svg-container');
+        trophyContainers.forEach(container => {
+            const objects = container.querySelectorAll('object');
+            const overlay = container.querySelector('.overlay-trophy');
+            let loadedCount = 0;
+            
+            
+            // Pour être sûr qu'on a bien les 3 objets attendus
+            if (objects.length < 3) return;
+            
+            objects.forEach(obj => {
+                //alert(loadedCount);
+                    obj.addEventListener('load', () => {
+                        loadedCount++;
+                        //alert(loadedCount);
+                        if (loadedCount === 3) {
+                            overlay.style.opacity = "0";
+                                }
+                            });
+                        });
+                    });
+                })
+                .catch(error => {
+                    console.error('Erreur:', error);
+                });
+            });
+        });
+    });
+
+</script>
+
+{% endblock %}

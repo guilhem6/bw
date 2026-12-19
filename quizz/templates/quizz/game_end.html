@@ -1,0 +1,84 @@
+{% extends 'quizz/base.html' %}
+{% load i18n %}
+{% block content %}
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script>
+        document.addEventListener("DOMContentLoaded", function() {
+        const container = document.getElementById('new-trophy');
+        if (container) {
+        const duration = 5000;
+    const end = Date.now() + duration;
+
+    (function frame() {
+        confetti({ particleCount: 5, spread: 100, origin: { y: 1, x:0 } });
+        confetti({ particleCount: 5, spread: 100, origin: { y: 1, x:1 } });
+        if (Date.now() < end) requestAnimationFrame(frame);
+    })();}
+    });
+</script>
+<div id="game-container">
+<h2>{%trans "Quizz ended"%}</h2>
+<p>{% trans "Final score: " %} <b>{{ score|floatformat:2 }}%</b></p>
+
+{% if action == 'lecture' %}
+<button type="button" class="btn btn-secondary" onclick="copyQuizLink('{{topic_id}}')" id="copyBtn">
+    {% trans "Copy quiz link" %}
+</button>
+{% endif %}
+
+{% if trophy %}
+<h3>{% trans "New trophy!" %}</h3>
+<div id="new-trophy" class="glowy">
+{% include 'quizz/object_content/trophy_display_bigger.html' %}
+</div>
+
+{% if trophy %}
+{% with trophy as trophy_root%}
+<br/><br/>
+    <button class="btn-secondary btn" id="shareBtn" onclick="shareTrophy('{{trophy_root.trophy.id}}','{{trophy_root.trophy.mode}}','{{trophy_root.trophy.lecture.name}}','lecture')"><i class="bi bi-share-fill"></i>&nbsp;{% trans "Share your trophy!" %}</button>
+    
+    {% if trophy_root.trophy.mode.current %}
+    <br/><br/>
+    {% include 'quizz/object_content/trophy_map.html' %}
+    {% endif %}
+{% endwith %}
+{% endif %}
+
+
+<br/><br/>
+{% with trophy as trophy_root%}
+{% include 'quizz/object_content/trophy_improvements.html'%}
+{% endwith %}
+
+{% elif action == 'lecture' or action == 'subject' %}
+<h3>{% trans "No new trophy..." %}</h3>
+<p>{% trans "Play again and try to gain one!" %}</p>
+<form method="post" action="{% url 'game_start' action topic_id sim_answers hints timer_level mode_level complete %}">
+    {% csrf_token %}
+<button type="submit" class="btn btn-success" name="action" value="play"><i class="bi bi-play-fill"></i> {%trans "Play"%}</button>
+</form>
+{% endif %}
+
+
+<br/><br/>
+
+{% if trophy_collection %}
+<h3>{% trans "Former trophies for the topic" %}</h3>
+<div class="trophy-row">
+    {% for trophy in trophy_collection %}
+        {% include 'quizz/object_content/trophy_display.html' %}
+    {% endfor %}
+</div>
+{% endif %}
+
+{% if anonymous %}
+
+<a href="{% url 'index' %}" class="btn btn-primary"> {% trans "Another quizz" %} </a> <br /> <br />
+<a href="{% url 'login' %}" class="btn btn-primary"> {% trans "Log in to save your trophies !" %} </a> <br />
+{% endif %}
+
+{% include "quizz/object_content/random_game.html" %}
+
+</div>
+
+{% endblock %}

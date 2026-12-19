@@ -1,0 +1,264 @@
+{% extends 'quizz/base.html' %}
+{% load i18n %}
+{% block content %}
+{% load static %}
+
+<div class="accordion" id="filterAccordion4">
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="filterHeading4">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#filterCollapse4" aria-expanded="true" aria-controls="filterCollapse4">
+        <i class="bi bi-info-circle"></i>&nbsp;{%trans "About Brilliant Wings"%}
+      </button>
+    </h2>
+    <div id="filterCollapse4" class="accordion-collapse collapse" aria-labelledby="filterHeading4" data-bs-parent="#filterAccordion4">
+      {% if request.user.is_anonymous %}
+        <p style="margin:10px;">
+          {% blocktrans %} Welcome to <b>Brilliant Wings</b>, a fast way to <b>create and play quizzes</b> to learn in a fun way ! 
+          <br />
+          You can access a selection of public quizzes below and start to play, or {% endblocktrans %}<a href="{% url 'login' %}">{% trans "sign in" context "link" %}</a> {% trans "for further options." %}<br />
+        </p>
+      {% endif %}
+      <div class="presentation-block">
+              <img class="presentation-image" src="{% static 'quizz/home/home.png' %}" alt="Home presentation" >
+              <p>{% blocktrans %}Brilliant Wings gathers an increasingly big collection of lectures and quizes you can directly find, and about so many topics.{% endblocktrans %}
+                <br/>{% trans "Just click to play !" %}
+        </p>
+      </div>
+      <div class="presentation-block">
+              <img class="presentation-image" src="{% static 'quizz/home/game.png' %}" alt="Game presentation" >
+              <p>{% blocktrans %}You can practice efficiently, with different mode types.{% endblocktrans %}
+                <br/>{% trans "You can also look at the catalog and like other subjects or lectures." %}
+        </p>
+      </div>
+      <div class="presentation-block">
+              <img class="presentation-image" src="{% static 'quizz/home/generate.png' %}" alt="Generate presentation" >
+              <p>{% blocktrans %}Creating new relevant quizes has never so easy with our question generator{% endblocktrans %}
+        </p>
+      </div>
+      <div class="presentation-block">
+              <img class="presentation-image" src="{% static 'quizz/home/score_evolution.png' %}" alt="Score evolution presentation" >
+              <p>{% blocktrans %}Retrace your answers through time on your own topics{% endblocktrans %}
+        </p>
+      </div>
+      <div class="presentation-block">
+        
+              <img class="presentation-image" src="{% static 'quizz/home/trophy-map.png' %}" alt="Trophy map presentation" >
+              <p>{% blocktrans %}Win awards for each topic, collect all the trophies and challenge your friends!{% endblocktrans %}
+                <br/>{% trans "Enjoy your quiz generation and play platform." %}
+        </p>
+        </div>
+    </div>
+  </div>
+</div>
+
+<br />
+{% include "quizz/object_content/random_game.html" %}
+{% for tag in major_tags %}
+              {% include "quizz/object_content/tag_filter.html" %}
+              {% endfor %}
+<br /><br />
+
+<div class="accordion" id="filterAccordion3">
+    <div class="accordion-item">
+        <h2 class="accordion-header" id="filterHeading3">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#filterCollapse3" aria-expanded="true" aria-controls="filterCollapse3">
+                <i class="bi bi-funnel"></i>&nbsp;{%trans "More filters"%}
+            </button>
+        </h2>
+        <div id="filterCollapse3" class="accordion-collapse collapse" aria-labelledby="filterHeading3" data-bs-parent="#filterAccordion3">
+            <p style="margin:10px;">
+              {% for language in languages %}
+              <button class="btn btn-secondary language-filter" data-lang-id="{{ language.id }}">
+                <img class="language-flag" src="{{ language.flag.url }}" alt="Flag image"/><br />
+              </button>
+              {% endfor %}
+              <br/><br/>
+              <button class="btn btn-secondary"  id="like-filter"><i class="bi bi-heart"></i>&nbsp;Liked</button>
+              <button class="btn btn-secondary"  id="discard-filter"><i class="bi bi-x-circle"></i>&nbsp;Discarded</button>
+              <br/><br/>
+              {% for tag in tags %}
+              {% include "quizz/object_content/tag_filter.html" %}
+              {% endfor %}
+            </p>
+            
+        </div>
+    </div>
+</div>
+
+<br /><br />
+
+
+
+<div class="quizz-display-flex" id="lecture-container">
+  {% include "quizz/object_content/demo_lecture_cards.html" %}
+</div>
+
+
+<br /><br />
+
+<script>
+const container = document.getElementById("lecture-container");
+  // écoute TOUT clic dans le container
+container.addEventListener("click", async (e) =>{
+    
+    const loadMoreBtn = e.target.closest("#load-more");
+    if(loadMoreBtn){
+      cardAmount += 20;
+      fetchFilteredLectures();
+      return;
+    }
+    const likeQuizz = e.target.closest(".like-quizz");
+    if(likeQuizz){
+      var csrfToken = '{{ csrf_token }}';
+
+        const response = await fetch(likeQuizz.dataset.url, {
+          method: 'POST',
+          headers: {'X-CSRFToken': csrfToken,
+                    'X-Requested-With': 'XMLHttpRequest'
+          },
+        });
+
+        const data = await response.json();
+
+        const icon = likeQuizz.querySelector('i');
+        // ❤️ Changer le cœur
+        if (data.liked) {
+          icon.classList.remove('bi-heart');
+          icon.classList.add('bi-heart-fill');
+          icon.style.color = 'pink';
+        } else {
+          icon.classList.remove('bi-heart-fill');
+          icon.classList.add('bi-heart');
+          icon.style.color = '';
+        }
+      fetchFilteredLectures();
+      return;
+    }
+    const discardQuizz = e.target.closest(".discard-quizz");
+    if(discardQuizz){
+      var csrfToken = '{{ csrf_token }}';
+
+        const response = await fetch(discardQuizz.dataset.url, {
+          method: 'POST',
+          headers: {'X-CSRFToken': csrfToken,
+                    'X-Requested-With': 'XMLHttpRequest'
+          },
+        });
+
+        const data = await response.json();
+
+        const icon = discardQuizz.querySelector('i');
+        // changer croix
+        if (data.discarded) {
+          icon.classList.remove('bi-x-circle');
+          icon.classList.add('bi-x-circle-fill');
+          icon.style.color = 'red';
+        } else {
+          icon.classList.remove('bi-x-circle-fill');
+          icon.classList.add('bi-x-circle');
+          icon.style.color = '';
+        }
+      fetchFilteredLectures();
+      return;
+    }
+
+    // cherche si on a cliqué sur une card (ou dedans)
+    const card = e.target.closest(".lecture-card");
+    if (!card) return;
+
+    // 👉 ton action ici
+    const lectureId = card.dataset.id;
+    console.log("Lecture cliquée :", lectureId);
+
+    // exemple : redirection
+    window.location.href = card.dataset.url;
+});
+
+//  document.querySelectorAll('.quizz-display').forEach(el => {
+//    el.addEventListener('click', () => {
+//      window.location.href = el.dataset.url;
+//    });
+//  });
+
+  //document.querySelectorAll('.like-quizz').forEach(btn => {})
+
+
+
+const activeTags = new Set();
+const likeFilter = document.getElementById("like-filter");
+const discardFilter = document.getElementById("discard-filter");
+var likeFilterActive = false;
+var discardFilterActive = false;
+var cardAmount = parseInt("{{ demo_lectures|length }}");
+var activeLang = null;
+
+document.querySelectorAll(".tag-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+        const tagId = btn.dataset.tagId;
+
+        btn.classList.toggle("btn-primary");
+        btn.classList.toggle("btn-secondary");
+
+        activeTags.has(tagId)
+            ? activeTags.delete(tagId)
+            : activeTags.add(tagId);
+
+        fetchFilteredLectures();
+    });
+});
+
+document.querySelectorAll(".language-filter").forEach(button => {
+    button.addEventListener("click", () => {
+      console.log("language");
+      // Remove active state from ALL buttons
+      document.querySelectorAll(".language-filter").forEach(btn => {
+        if(btn.dataset.langId!=button.dataset.langId){
+        btn.classList.remove("btn-primary");
+        btn.classList.add("btn-secondary");}
+       });
+
+      // Activate the clicked one
+      button.classList.toggle("btn-secondary");
+      button.classList.toggle("btn-primary");
+
+      // (optional) get selected language id
+      var langId = button.dataset.langId;
+      if(langId==activeLang){activeLang=null}else{activeLang=langId};
+      fetchFilteredLectures();
+    });
+  });
+
+document.getElementById("like-filter").addEventListener("click", () => {
+    likeFilterActive = !likeFilterActive;
+    likeFilter.classList.toggle("btn-primary");
+    likeFilter.classList.toggle("btn-secondary");
+    fetchFilteredLectures();
+});
+
+document.getElementById("discard-filter").addEventListener("click", () => {
+    discardFilterActive = !discardFilterActive;
+    discardFilter.classList.toggle("btn-primary");
+    discardFilter.classList.toggle("btn-secondary");
+    fetchFilteredLectures();
+});
+
+
+
+function fetchFilteredLectures() {
+    const params = new URLSearchParams();
+
+    activeTags.forEach(tag => params.append("tags[]", tag));
+    if (likeFilterActive) params.append("liked", "1");
+    if (discardFilterActive) params.append("discarded", "1");
+    params.append("card_amount", cardAmount);
+    if (activeLang) params.append("language",activeLang);
+
+    fetch(`/filter-demo-lectures/?${params.toString()}`)
+        .then(response => response.json())
+        .then(data => {
+            container.innerHTML = data.html;
+        });
+}
+
+</script>
+{% endblock %}

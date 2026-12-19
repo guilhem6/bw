@@ -1,0 +1,159 @@
+{% load static %}
+{% load i18n %}
+
+<div id="trophy-map-container">
+    <div id="white-background"></div>
+    <div id="map-title">{% trans "Trophy map" %}</div>
+    <div class="btn btn-secondary map-btn" id="upBtn"><i class="bi bi-caret-up-fill"></i></div>
+    <div class="btn btn-secondary map-btn" id="downBtn"><i class="bi bi-caret-down-fill"></i></div>
+    <div class="btn btn-secondary map-btn" id="leftBtn"><i class="bi bi-caret-left-fill"></i></div>
+    <div class="btn btn-secondary map-btn" id="rightBtn"><i class="bi bi-caret-right-fill"></i></div>
+    <div class="btn btn-secondary map-btn" id="zoomBtn"><i class="bi bi-plus-circle-fill"></i></div>
+    <div class="btn btn-secondary map-btn" id="dezoomBtn"><i class="bi bi-dash-circle-fill"></i></div>
+    <div id="map-camera">
+        <img id="trophy-map" src="{% static 'quizz/map/trophy-map.png' %}" alt="Trophy map">
+        
+        {% for trophy in trophies_included %}
+            <div style="position:absolute; left:{{trophy.x_map}}px; top:{{trophy.y_map}}px; transform: translate(-50%, -50%);">
+                {% include 'quizz/object_content/trophy_display.html' %}
+            </div>
+        {% endfor %}
+        {% for trophy in trophies_excluded %}
+            <div class="trophy-excluded" style="position:absolute; left:{{trophy.x_map}}px; top:{{trophy.y_map}}px; transform: translate(-50%, -50%);">
+                <div class="svg-container big-container">
+                    <img class="svg svg-base" src="{% static trophy.baseurl %}" alt="Trophy base"/>
+                </div>
+            </div>
+        {% endfor %}
+        {% with trophy_root as trophy %}
+        <div class="glowy" style="position:absolute; left:{{trophy.x_map}}px; top:{{trophy.y_map}}px; transform: translate(-50%, -50%)">
+            {% include 'quizz/object_content/trophy_display.html' %}
+        </div>
+        {% endwith %}
+
+        {% with trophy_root.trophy.mode.animal.timer.level as timer_level %}
+        {% if complete_trophy %}
+            {% with complete_trophy as trophy %}
+                    <div class="chimere" style="position:absolute; left:{{trophy.x_map}}px; top:{{trophy.y_map}}px; transform: translate(-50%, -50%)">
+                        <a href="{% url 'game_start' action topic_id sim_answers hints timer_level mode_level 1 %}" style="text-decoration: none;color: white;">
+                        {% include 'quizz/object_content/trophy_display.html' %}
+                        </a>
+                    </div>
+            {% endwith %}
+        {% endif %}
+        {% if levelup_trophy %}
+            {% with levelup_trophy as trophy %}
+            {% if trophy_root.trophy.mode.animal.level == 3 or trophy_root.trophy.mode.animal.level == 5%}
+            {% with mode_level|add:"1" as mode_level %}
+            <div class="chimere" style="position:absolute; left:{{trophy.x_map}}px; top:{{trophy.y_map}}px; transform: translate(-50%, -50%)">
+                <a href="{% url 'game_start' action topic_id sim_answers hints timer_level mode_level complete %}" style="text-decoration: none;color: white;">
+                {% include 'quizz/object_content/trophy_display.html' %}
+                </a>
+            </div>
+            {% endwith %}
+            {% else %}
+            <div class="chimere" style="position:absolute; left:{{trophy.x_map}}px; top:{{trophy.y_map}}px; transform: translate(-50%, -50%)">
+                <a href="{% url 'game_start' action topic_id sim_answers hints timer_level mode_level complete %}" style="text-decoration: none;color: white;">
+                {% include 'quizz/object_content/trophy_display.html' %}
+                </a>
+            </div>
+            {% endif %}
+            {% endwith %}
+        {% endif %}
+        {% if timerup_trophy %}
+            {% with timerup_trophy as trophy %}
+            {% with timer_level|add:"1" as timer_level %}
+            <div class="chimere" style="position:absolute; left:{{trophy.x_map}}px; top:{{trophy.y_map}}px; transform: translate(-50%, -50%)">
+                <a href="{% url 'game_start' action topic_id sim_answers hints timer_level mode_level complete %}" style="text-decoration: none;color: white;">
+                {% include 'quizz/object_content/trophy_display.html' %}
+                </a>
+            </div>
+            {% endwith %}
+            {% endwith %}
+        {% endif %}
+        {% if no_sim_trophy %}
+            {% with no_sim_trophy as trophy %}
+            <div class="chimere" style="position:absolute; left:{{trophy.x_map}}px; top:{{trophy.y_map}}px; transform: translate(-50%, -50%)">
+                <a href="{% url 'game_start' action topic_id 0 hints timer_level mode_level complete %}" style="text-decoration: none;color: white;">
+                {% include 'quizz/object_content/trophy_display.html' %}
+                </a>
+            </div>
+            {% endwith %}
+        {% endif %}
+        {% if no_hint_trophy %}
+            {% with no_hint_trophy as trophy %}
+            <div class="chimere" style="position:absolute; left:{{trophy.x_map}}px; top:{{trophy.y_map}}px; transform: translate(-50%, -50%)">
+                <a href="{% url 'game_start' action topic_id sim_answers 0 timer_level mode_level complete %}" style="text-decoration: none;color: white;">
+                {% include 'quizz/object_content/trophy_display.html' %}
+                </a>
+            </div>
+            {% endwith %}
+        {% endif %}
+        {% endwith %}
+    </div>
+</div>
+
+<script>
+const map = document.getElementById("map-camera");
+
+let scale = 0.5;
+let posX = -{{ trophy_root.x_map }}*scale-700;
+let posY = -250;
+
+const ZOOM_STEP = 0.25;
+const MOVE_STEP = 200;
+const MIN_SCALE = 0.5;
+const MAX_SCALE = 3;
+
+function updateTransform() {
+    if(posX>2000*(scale-1))posX=2000*(scale-1);
+    if(posY>500*(scale-1))posY=500*(scale-1);
+    //if(posX<-1000*(2*scale+1))posX=-1000*(2*scale+1);
+    if(posY<-500*(scale))posY=-500*(scale);
+    console.log(scale,posX,posY);
+
+    map.style.transform =
+        `translate(${posX}px, ${posY}px) scale(${scale})`;
+}
+if(posX>-1000)posX=-1000;
+
+
+
+updateTransform();
+
+/* ---------- ZOOM ---------- */
+document.getElementById("zoomBtn").addEventListener("click", () => {
+    if (scale < MAX_SCALE) {
+        scale += ZOOM_STEP;
+        updateTransform();
+    }
+});
+
+document.getElementById("dezoomBtn").addEventListener("click", () => {
+    if (scale > MIN_SCALE) {
+        scale -= ZOOM_STEP;
+        updateTransform();
+    }
+});
+
+/* ---------- DEPLACEMENT ---------- */
+document.getElementById("upBtn").addEventListener("click", () => {
+    posY += MOVE_STEP;
+    updateTransform();
+});
+
+document.getElementById("downBtn").addEventListener("click", () => {
+    posY -= MOVE_STEP;
+    updateTransform();
+});
+
+document.getElementById("leftBtn").addEventListener("click", () => {
+    posX += MOVE_STEP;
+    updateTransform();
+});
+
+document.getElementById("rightBtn").addEventListener("click", () => {
+    posX -= MOVE_STEP;
+    updateTransform();
+});
+</script>

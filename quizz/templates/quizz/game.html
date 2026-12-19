@@ -1,0 +1,131 @@
+{% extends 'quizz/base.html' %}
+{% load i18n %}
+{% block content %}
+
+
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        document.getElementById("answer").focus();
+        // Vérifie si quizz.timeout est vrai
+    });
+    document.addEventListener("DOMContentLoaded", function() {
+        function checkTimeout() {
+        let bar = document.getElementById('progress-bar');
+        var checkTimeoutUrl = "{% url 'check_quizz_timeout' quizz.id %}";
+        fetch(checkTimeoutUrl)
+            .then(response => response.json())
+            .then(data => {
+                if (data.chron){
+                    if (data.timeout) {
+                        var submitButton = document.getElementById('submit-button');
+                        submitButton.classList.remove('btn-primary');
+                        submitButton.classList.add('btn-danger');  // Change la couleur du bouton
+                        submitButton.textContent = "{% trans 'Time is up! Next question' %}";  // Change le texte du bouton
+                        bar.style.opacity = 0;
+                        //submitButton.disabled = true;  // Désactive le bouton
+                    } else {
+                        bar.style.width = (data.timeleft/data.duration)*100 + "%";
+                        setTimeout(checkTimeout, 1000); // Continue de vérifier toutes les secondes
+                    }
+            }})
+            .catch(error => console.error('Erreur lors de la vérification du timeout:', error));
+    }
+
+    checkTimeout();  // Démarre la vérification du timeout
+    });
+    document.addEventListener("DOMContentLoaded", function() {
+        const container = document.getElementById('game-container');
+        if (container.classList.contains('victory')) {
+        const duration = 1000;
+    const end = Date.now() + duration;
+
+    (function frame() {
+        confetti({ particleCount: 5, spread: 100, origin: { y: 1, x:0 } });
+        confetti({ particleCount: 5, spread: 100, origin: { y: 1, x:1 } });
+        if (Date.now() < end) requestAnimationFrame(frame);
+    })();}
+    });
+
+    
+</script>
+
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+  svg: { fontCache: 'global' }
+};
+</script>
+
+
+<div id="game-container" class="{% if victory %}victory{% elif defeat %}defeat{% endif %}">
+<h2><i class="bi bi-play-fill"></i> {{ quizz.name }}</h2>
+<p>{% trans "Score: " %} {{ score|floatformat:2 }}%<br/>
+{{ count }} {% trans "remaining questions" %}</p>
+
+<form method="post" id="quizz-form">
+    {% csrf_token %}
+    <input type="hidden" name="question_id" value="{{ question.id }}">
+    <input type="hidden" name="timeout" value="false" id="timeout"> <!-- Champ caché pour indiquer l'expiration du temps -->
+    {% if display_subject %}<strong>{{ question.lecture.subject.name }}<br/></strong>{% endif %}
+    {% if display_lecture %}<strong>{{ question.lecture.name }}</strong>{% endif %}
+    
+<div id="progress-bar-message" hidden></div>
+    {{ question.question|linebreaks }}
+    {% if question.image %} <img src="{{ question.image.url }}" alt="Question image" style="width: 300px;border: 3px solid #756a6a;"><br />{% endif %}
+    <br />
+    {% if hint %} {% trans "Hint :" %} {{ hint }}<br /> {% endif %}
+    {% if not suggestions %}
+    <input type="text" id="answer" name="answer" size="60"><br /><br />
+    <button type="submit" class="btn btn-primary" name="action" id="submit-button" value="attempt">{% trans "Submit answer" %}</button>
+    {% else %}
+    <input type="hidden" id="answer" name="answer" class="answer-suggestion">
+        {% for suggestion in suggestions %}
+        <button type="submit"
+                class="btn btn-light suggestion-button"
+                name="action"
+                value="attempt"
+                onclick="document.getElementById('answer').value='{{ suggestion|escapejs }}';">
+            {{ suggestion }}
+        </button>
+        {% endfor %}
+    {% endif %}
+</form>
+
+<br />
+
+
+
+
+<!--<script>
+let progress = 0;
+let remaining = 0;
+let bar = document.getElementById('bar');
+
+function updateBar() {
+    if(progress < 100){
+        progress += 100 / remaining;
+        bar.style.width = progress + "%";
+        setTimeout(updateBar, 1000);
+    }
+}
+updateBar();
+</script>-->
+
+<div class='progress-wrapper'>
+        <div id='progress-bar' class='progress-bar' style="background-color: #68a9ef; width: 0%;">&nbsp;</div>
+        <br />
+</div><br/><br/>
+{% if allow_edit %}
+<form method="post" id="quizz-form">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-secondary" name="action" id="submit-button" value="edit">{% trans "Edit question" %}</button>
+</form>
+{% endif %}
+
+<br />
+
+</div>
+{% endblock %}

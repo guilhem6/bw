@@ -1,0 +1,58 @@
+
+{% load i18n %}
+
+
+
+<br />
+<h3>{% trans "Generated Questions" %}</h3>
+<br />
+<button class="btn btn-secondary" onclick="addAllQuestions()">{% trans "Add All" %}</button>
+<br /><br />
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                {% trans "Question" %}
+            </th>
+            <th>
+                {% trans "Answer" %}
+            </th>
+            <th>
+                {% trans "Suggestions" %}
+            </th>
+            <th>
+            </th>
+            <th>
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        <!--{% for question in questions %}
+        <tr class="question-item">
+            <td>{{ question.question }}</td>
+            <td>{{ question.answer }}</td>
+            <td><button class="btn btn-success" onclick="addQuestion('{{ question.question|escapejs }}', '{{ question.answer|escapejs }}');removeQuestion(this)">{% trans "Add" %}</button></td>
+            <td><button class="btn btn-danger" onclick="removeQuestion(this)">{% trans "Remove" %}</button></td>
+        </tr>
+        {% endfor %}-->
+        {% for question in questions %}
+        <tr class="question-item">
+            <td>
+                <input type="text" class="form-control" value="{{ question.question }}" />
+            </td>
+            <td>
+                <input type="text" class="form-control" value="{{ question.answer }}" />
+            </td>
+            <td>
+                <textarea class="form-control" rows="4">{{ question.suggestions }}</textarea>
+            </td>
+            <td>
+                <button class="btn btn-success" onclick="addModifiedQuestion(this)">{% trans "Add" %}</button>
+            </td>
+            <td>
+                <button class="btn btn-danger" onclick="removeQuestion(this)">{% trans "Remove" %}</button>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody> 
+</table>

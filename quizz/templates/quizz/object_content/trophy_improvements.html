@@ -1,0 +1,130 @@
+{% load i18n %}
+
+<div class='improvement-list'>
+{%if best_trophy %}
+<h4>{% trans "This is the best trophy!" %}</h4>
+<h4>{% trans "No improvements available" %}</h4>
+{%else%}
+<h4 style="color:white"><i class="bi bi-caret-up-square-fill"></i> {% trans "Improve your trophy!" %}</h4>
+
+
+{% with trophy_root.trophy.mode.animal.timer.level as timer_level %}
+    {% if renewed_trophy %}
+    <div class="improvement">
+    <a class="full-link" href="{% url 'game_start' action topic_id sim_answers hints timer_level mode_level complete%}" style="text-decoration: none;color: white;">
+    <div class="improvement-inside">
+    <h4><i class="bi bi-arrow-right-short"></i>{% trans "Your trophy has been damaged. Renew it" %}</h4>
+        {% with renewed_trophy as trophy %}{% include 'quizz/object_content/play_improvement.html' %}{% endwith %}</div></a></div>
+    {% else %}
+        
+        {% if level|add:"0" != 7 %}
+            {% with levelup_trophy as trophy %}
+                {% with level|add:"1" as level %}
+                    {% if level == 3 or level == 5%}
+                        {% with mode_level|add:"1" as mode_level%}
+                        <div class="improvement">
+                            <a href="{% url 'game_start' action topic_id sim_answers hints timer_level mode_level complete%}" style="text-decoration: none;color: white;">
+                            <div class="improvement-inside">
+                        {% endwith %}
+                        {% else %}
+                    <div class="improvement">
+                    <a href="{% url 'game_start' action topic_id sim_answers hints timer_level mode_level complete%}" style="text-decoration: none;color: white;">
+                    <div class="improvement-inside">
+                        {% endif %}
+                    {% if level == 2 %}
+                        <h4><i class="bi bi-arrow-right-short"></i>{% trans "Try to get at least 80% score" %}</h4>
+                        {% elif level == 3 %}
+                        <h4><i class="bi bi-arrow-right-short"></i>{% trans "Try to play with the mode Normal" %}</h4>
+                        {% elif level == 4 %}
+                        <h4><i class="bi bi-arrow-right-short"></i>{% trans "Try to get at least 80% score" %}</h4>
+                        {% elif level == 5 %}
+                        <h4><i class="bi bi-arrow-right-short"></i>{% trans "Try to play with the mode Error-free" %}</h4>
+                        {% elif level == 6 %}
+                        <h4><i class="bi bi-arrow-right-short"></i>{% trans "Try to get at least 80% score" %}</h4>
+                        {% elif level == 7 %}
+                        <h4><i class="bi bi-arrow-right-short"></i>{% trans "Try to get a 100% score" %}</h4>
+                    {% endif %}                    
+                    {% include 'quizz/object_content/play_improvement.html' %}
+                    </div></a></div>
+                {% endwith %}
+            {% endwith %}
+        {% endif %}
+        {% if timer_level|add:"0" != 2 %}
+        {% with timerup_trophy as trophy %}
+            {% with timer_level|add:"1" as timer_level %}
+            <a href="{% url 'game_start' action topic_id sim_answers hints timer_level mode_level complete%}" style="text-decoration: none;color: white;">
+
+                <div class="improvement">
+                                <div class="improvement-inside">
+                {% if timer_level == 1 %}
+                    <h4><i class="bi bi-arrow-right-short"></i>{% trans "Try to get the same score with a time limit of 60s to get an aquatic animal" %}</h4>
+                    {% else %}
+                    <h4><i class="bi bi-arrow-right-short"></i>{% trans "Decrease the time limit down to 30s to get an aerial animal" %}</h4>
+                {% endif %}
+                {% include 'quizz/object_content/play_improvement.html' %}
+                {% endwith %}
+            {% endwith %}
+            </div></div></a>
+        {% endif %}
+        {% if sim_answers %}
+            {% if hints %}
+                {% with no_hint_trophy as trophy %}
+                        {% with 0 as hints %}
+                        <div class="improvement">
+                        <a href="{% url 'game_start' action topic_id sim_answers hints timer_level mode_level complete%}" style="text-decoration: none;color: white;">
+                        <div class="improvement-inside">
+                        <h4><i class="bi bi-arrow-right-short"></i>{% trans "Try to get the same score without hints to get a resourceful trophy" %}</h4>
+                        {% include 'quizz/object_content/play_improvement.html' %}
+                    {% endwith %}
+                {% endwith %}
+                </div></a></div>
+                {% with no_sim_trophy as trophy %}
+                    {% with 0 as sim_answers %}
+                        <div class="improvement">
+                        <a href="{% url 'game_start' action topic_id sim_answers hints timer_level mode_level complete%}" style="text-decoration: none;color: white;">
+                        <div class="improvement-inside">
+                        <h4><i class="bi bi-arrow-right-short"></i>{% trans "Try to get the same score with exact answers to get a meticulous trophy" %}</h4>
+                        {% include 'quizz/object_content/play_improvement.html' %}
+                    {% endwith %}
+                {% endwith %}
+                </div></a></div>
+            {% else %}
+                {% with no_sim_trophy as trophy %}
+                    {% with 0 as sim_answers %}
+                        <div class="improvement">
+                        <a href="{% url 'game_start' action topic_id sim_answers hints timer_level mode_level complete%}" style="text-decoration: none;color: white;">
+                        <div class="improvement-inside">
+                        <h4><i class="bi bi-arrow-right-short"></i>{% trans "Try to get the same score with exact answers to get a brilliant trophy" %}</h4>
+                        {% include 'quizz/object_content/play_improvement.html' %}
+                    {% endwith %}
+                {% endwith %}
+                </div></a></div>
+            {% endif %}
+            {% elif hints%}
+            {% with no_hint_trophy as trophy %}
+                {% with 0 as hints %}
+                    <div class="improvement">
+                    <a href="{% url 'game_start' action topic_id sim_answers hints timer_level mode_level complete%}" style="text-decoration: none;color: white;">
+                    <div class="improvement-inside">
+                    <h4><i class="bi bi-arrow-right-short"></i>{% trans "Try to get the same score without hints to get a brilliant trophy" %}</h4>
+                    {% include 'quizz/object_content/play_improvement.html' %}
+                {% endwith %}
+            {% endwith %}
+            </div></a></div>
+        {% endif %}
+        {% if not complete %}
+            <div class="improvement">
+            <a href="{% url 'game_start' action topic_id sim_answers hints timer_level mode_level 1%}" style="text-decoration: none;color: white">
+            <div class="improvement-inside">
+            <h4><i class="bi bi-arrow-right-short"></i>{% trans "Play with all the questions of" %} {% if trophy_root.trophy.mode.animal.is_lecture %}{%trans "the lecture" %}{% else %}{% trans "the subject" %}{% endif %}</h4>
+            {% with complete_trophy as trophy %}
+                {% with 1 as complete %}
+                    {% include 'quizz/object_content/play_improvement.html' %}
+                {% endwith %}
+            {% endwith %}
+            </div></a></div>
+        {% endif %}
+    {% endif %}
+{% endwith %}<br/>
+</div>
+{%endif%}

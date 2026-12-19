@@ -1,0 +1,934 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-02-02 14:51+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: .\quizz\forms.py:8 .\quizz\forms.py:36 .\quizz\forms.py:60
+#: .\quizz\forms.py:67 .\quizz\forms.py:74 .\quizz\forms.py:86
+#: .\quizz\forms.py:142 .\quizz\forms.py:154 .\quizz\views.py:157
+#: .\quizz\views.py:207 .\quizz\views.py:976 .\quizz\views.py:1032
+msgid "Name"
+msgstr ""
+
+#: .\quizz\forms.py:9 .\quizz\forms.py:37 .\quizz\views.py:157
+#: .\quizz\views.py:207
+msgid "ID"
+msgstr ""
+
+#: .\quizz\forms.py:11
+msgid "Select Excel file"
+msgstr ""
+
+#: .\quizz\forms.py:14
+msgid "Choose file"
+msgstr ""
+
+#: .\quizz\forms.py:15
+msgid "Select an Excel file"
+msgstr ""
+
+#: .\quizz\forms.py:40 .\quizz\forms.py:54 .\quizz\forms.py:77
+#: .\quizz\forms.py:175 .\quizz\views.py:157 .\quizz\views.py:207
+msgid "Language"
+msgstr ""
+
+#: .\quizz\forms.py:42 .\quizz\forms.py:56
+msgid "Select a language"
+msgstr ""
+
+#: .\quizz\forms.py:47 .\quizz\forms.py:78 .\quizz\views.py:1190
+msgid "Description"
+msgstr ""
+
+#: .\quizz\forms.py:48 .\quizz\views.py:1190
+msgid "Origin"
+msgstr ""
+
+#: .\quizz\forms.py:51 .\quizz\views.py:157
+msgid "Owner"
+msgstr ""
+
+#: .\quizz\forms.py:63 .\quizz\forms.py:109
+#: .\quizz\templates\quizz\generated_questions.html:15 .\quizz\views.py:413
+#: .\quizz\views.py:461
+msgid "Question"
+msgstr ""
+
+#: .\quizz\forms.py:64 .\quizz\forms.py:110
+#: .\quizz\templates\quizz\generated_questions.html:18 .\quizz\views.py:414
+msgid "Answer"
+msgstr ""
+
+#: .\quizz\forms.py:75
+msgid "id"
+msgstr ""
+
+#: .\quizz\forms.py:76
+msgid "Private"
+msgstr ""
+
+#: .\quizz\forms.py:87 .\quizz\templates\quizz\lecture.html:54
+msgid "Content"
+msgstr ""
+
+#: .\quizz\forms.py:111
+msgid "Image"
+msgstr ""
+
+#: .\quizz\forms.py:112
+msgid "Suggestions"
+msgstr ""
+
+#: .\quizz\forms.py:113
+msgid "Sources"
+msgstr ""
+
+#: .\quizz\forms.py:155
+msgid "🐾 Amount of questions"
+msgstr ""
+
+#: .\quizz\forms.py:156
+msgid "🐾 Mode"
+msgstr ""
+
+#: .\quizz\forms.py:157
+msgid "🐾 Timer mode"
+msgstr ""
+
+#: .\quizz\forms.py:158
+msgid "🔘 Use hints"
+msgstr ""
+
+#: .\quizz\forms.py:159
+msgid "🔘 Accept similar answers"
+msgstr ""
+
+#: .\quizz\forms.py:174
+msgid "Dark mode"
+msgstr ""
+
+#: .\quizz\forms.py:181
+msgid "Difficulté"
+msgstr ""
+
+#: .\quizz\forms.py:182
+msgid "Facile"
+msgstr ""
+
+#: .\quizz\forms.py:182
+msgid "Moyen"
+msgstr ""
+
+#: .\quizz\forms.py:182
+msgid "Difficile"
+msgstr ""
+
+#: .\quizz\forms.py:187
+msgid "Thème"
+msgstr ""
+
+#: .\quizz\forms.py:191
+msgid "Using lecture content"
+msgstr ""
+
+#: .\quizz\templates\quizz\base.html:44
+msgid "Home"
+msgstr ""
+
+#: .\quizz\templates\quizz\base.html:50 .\quizz\templates\quizz\subjects.html:5
+msgid "My subjects"
+msgstr ""
+
+#: .\quizz\templates\quizz\base.html:55
+#: .\quizz\templates\quizz\import_excel.html:19
+msgid "Import"
+msgstr ""
+
+#: .\quizz\templates\quizz\base.html:60 .\quizz\templates\quizz\quizzes.html:5
+msgid "Games"
+msgstr ""
+
+#: .\quizz\templates\quizz\base.html:66
+msgctxt "menu"
+msgid "Sign in"
+msgstr ""
+
+#: .\quizz\templates\quizz\base.html:71 .\quizz\templates\quizz\register.html:7
+msgid "Sign up"
+msgstr ""
+
+#: .\quizz\templates\quizz\base.html:78
+#: .\quizz\templates\quizz\catalogue.html:5
+msgid "Catalog"
+msgstr ""
+
+#: .\quizz\templates\quizz\base.html:84 .\quizz\views.py:1232
+msgid "My account"
+msgstr ""
+
+#: .\quizz\templates\quizz\base.html:89 .\quizz\templates\quizz\settings.html:5
+msgid "Settings"
+msgstr ""
+
+#: .\quizz\templates\quizz\base.html:95
+msgid "Contact"
+msgstr ""
+
+#: .\quizz\templates\quizz\contact.html:4
+msgid ""
+"\n"
+"For any information or request, you can contact us at <a href=\"mailto:"
+"contact@brilliant-wings.com\">contact@brilliant-wings.com</a>.\n"
+msgstr ""
+
+#: .\quizz\templates\quizz\game.html:26
+msgid "Time is up! Next question"
+msgstr ""
+
+#: .\quizz\templates\quizz\game.html:65
+msgid "Score: "
+msgstr ""
+
+#: .\quizz\templates\quizz\game.html:66
+msgid "remaining questions"
+msgstr ""
+
+#: .\quizz\templates\quizz\game.html:82
+msgid "Submit answer"
+msgstr ""
+
+#: .\quizz\templates\quizz\game.html:124
+msgid "Edit question"
+msgstr ""
+
+#: .\quizz\templates\quizz\game_end.html:20
+msgid "Quizz ended"
+msgstr ""
+
+#: .\quizz\templates\quizz\game_end.html:21
+msgid "Final score: "
+msgstr ""
+
+#: .\quizz\templates\quizz\game_end.html:26
+msgid "New trophy!"
+msgstr ""
+
+#: .\quizz\templates\quizz\game_end.html:37
+msgid "No new trophy..."
+msgstr ""
+
+#: .\quizz\templates\quizz\game_end.html:41
+#: .\quizz\templates\quizz\object.html:8
+msgid "Play"
+msgstr ""
+
+#: .\quizz\templates\quizz\game_start.html:4
+msgid "Let's play!"
+msgstr ""
+
+#: .\quizz\templates\quizz\game_start.html:9
+msgid "Trophies you already have"
+msgstr ""
+
+#: .\quizz\templates\quizz\game_start.html:27
+msgid "You can reach those trophies:"
+msgstr ""
+
+#: .\quizz\templates\quizz\game_start.html:44
+msgid "Create"
+msgstr ""
+
+#: .\quizz\templates\quizz\game_start.html:50
+msgid "Create and play"
+msgstr ""
+
+#: .\quizz\templates\quizz\generate_questions.html:5
+msgid "Generate questions for"
+msgstr ""
+
+#: .\quizz\templates\quizz\generate_questions.html:21
+#: .\quizz\templates\quizz\object.html:236
+msgid "Generate questions"
+msgstr ""
+
+#: .\quizz\templates\quizz\generate_questions.html:26
+msgid "Generating questions..."
+msgstr ""
+
+#: .\quizz\templates\quizz\generate_questions.html:33
+msgid "Go back"
+msgstr ""
+
+#: .\quizz\templates\quizz\generated_questions.html:7
+msgid "Generated Questions"
+msgstr ""
+
+#: .\quizz\templates\quizz\generated_questions.html:9
+msgid "Add All"
+msgstr ""
+
+#: .\quizz\templates\quizz\generated_questions.html:31
+#: .\quizz\templates\quizz\generated_questions.html:44
+#: .\quizz\templates\quizz\object_content\new_element.html:16
+msgid "Add"
+msgstr ""
+
+#: .\quizz\templates\quizz\generated_questions.html:32
+#: .\quizz\templates\quizz\generated_questions.html:47
+msgid "Remove"
+msgstr ""
+
+#: .\quizz\templates\quizz\import_excel.html:4
+msgid "Import from an Excel file"
+msgstr ""
+
+#: .\quizz\templates\quizz\import_excel.html:33
+msgid "Importing..."
+msgstr ""
+
+#: .\quizz\templates\quizz\index.html:9
+msgid ""
+" Welcome to <b>Brilliant Wings</b>, a fast way to <b>create and play "
+"quizzes</b> to learn in a fun way ! \n"
+"<br />\n"
+"You can access a selection of public quizzes below and start to play, or "
+msgstr ""
+
+#: .\quizz\templates\quizz\index.html:11
+msgctxt "link"
+msgid "sign in"
+msgstr ""
+
+#: .\quizz\templates\quizz\index.html:11
+msgid "for further options."
+msgstr ""
+
+#: .\quizz\templates\quizz\index.html:15
+msgid "Just click to play !"
+msgstr ""
+
+#: .\quizz\templates\quizz\index.html:16
+msgid "Green boxes are demos."
+msgstr ""
+
+#: .\quizz\templates\quizz\index.html:17
+msgid "You can also look at the catalog and like other subjects or lectures."
+msgstr ""
+
+#: .\quizz\templates\quizz\index.html:18
+msgid "Discarded lectures will not appear in the home page anymore."
+msgstr ""
+
+#: .\quizz\templates\quizz\lecture.html:5 .\quizz\views.py:340
+#: .\quizz\views.py:412 .\quizz\views.py:460
+msgid "Lecture"
+msgstr ""
+
+#: .\quizz\templates\quizz\lecture.html:66
+msgid "Generating new content..."
+msgstr ""
+
+#: .\quizz\templates\quizz\lecture.html:70
+msgid "Generate new content"
+msgstr ""
+
+#: .\quizz\templates\quizz\login.html:5
+msgid "Sign in"
+msgstr ""
+
+#: .\quizz\templates\quizz\login.html:21
+msgid "Log-in"
+msgstr ""
+
+#: .\quizz\templates\quizz\login.html:28
+msgid "Still no account?"
+msgstr ""
+
+#: .\quizz\templates\quizz\login.html:28 .\quizz\views.py:1086
+msgid "Register"
+msgstr ""
+
+#: .\quizz\templates\quizz\object.html:42
+msgid "show in percent"
+msgstr ""
+
+#: .\quizz\templates\quizz\object.html:50
+msgid "Good answers without hint"
+msgstr ""
+
+#: .\quizz\templates\quizz\object.html:58
+msgid "Good answers with hint"
+msgstr ""
+
+#: .\quizz\templates\quizz\object.html:66
+msgid "Wrong answers without hint"
+msgstr ""
+
+#: .\quizz\templates\quizz\object.html:74
+msgid "Wrong answers with hint"
+msgstr ""
+
+#: .\quizz\templates\quizz\object.html:83
+msgid "Other options"
+msgstr ""
+
+#: .\quizz\templates\quizz\object.html:90
+msgid "show accept similar answers"
+msgstr ""
+
+#: .\quizz\templates\quizz\object.html:98
+msgid "show exact answer"
+msgstr ""
+
+#: .\quizz\templates\quizz\object.html:106
+msgid "show without timer"
+msgstr ""
+
+#: .\quizz\templates\quizz\object.html:114
+msgid "show with 30s timer"
+msgstr ""
+
+#: .\quizz\templates\quizz\object.html:123
+msgid "show with 60s timer"
+msgstr ""
+
+#: .\quizz\templates\quizz\object.html:158
+msgid "Filters"
+msgstr ""
+
+#: .\quizz\templates\quizz\object.html:175
+msgid "Filter"
+msgstr ""
+
+#: .\quizz\templates\quizz\object.html:194
+msgid "Other actions"
+msgstr ""
+
+#: .\quizz\templates\quizz\object.html:201
+msgid "Update"
+msgstr ""
+
+#: .\quizz\templates\quizz\object.html:216
+#: .\quizz\templates\quizz\settings.html:25
+msgid "Mettre à jour"
+msgstr ""
+
+#: .\quizz\templates\quizz\object.html:229
+msgid "Download in an Excel file"
+msgstr ""
+
+#: .\quizz\templates\quizz\object.html:256
+msgid "Logout"
+msgstr ""
+
+#: .\quizz\templates\quizz\object.html:258
+msgid "Delete my account"
+msgstr ""
+
+#: .\quizz\templates\quizz\object.html:270 .\quizz\views.py:157
+#: .\quizz\views.py:207 .\quizz\views.py:283
+msgid "Trophies"
+msgstr ""
+
+#: .\quizz\templates\quizz\object.html:324
+msgid "Page"
+msgstr ""
+
+#: .\quizz\templates\quizz\object.html:324
+msgid "-page- of"
+msgstr ""
+
+#: .\quizz\templates\quizz\object.html:336
+msgid "Number of displayed elements"
+msgstr ""
+
+#: .\quizz\templates\quizz\object.html:342
+msgid "Apply"
+msgstr ""
+
+#: .\quizz\templates\quizz\object_content\empty_trophy_display.html:4
+msgid "No trophy yet"
+msgstr ""
+
+#: .\quizz\templates\quizz\object_content\info.html:6
+#: .\quizz\templates\quizz\register.html:33
+msgid "Information"
+msgstr ""
+
+#: .\quizz\templates\quizz\object_content\new_element.html:2
+msgid "Add a new element"
+msgstr ""
+
+#: .\quizz\templates\quizz\object_content\trophy_improvements.html:5
+msgid "This is the best trophy!"
+msgstr ""
+
+#: .\quizz\templates\quizz\object_content\trophy_improvements.html:6
+msgid "No improvements available"
+msgstr ""
+
+#: .\quizz\templates\quizz\object_content\trophy_improvements.html:8
+msgid "Improve your trophy!"
+msgstr ""
+
+#: .\quizz\templates\quizz\object_content\trophy_improvements.html:16
+msgid "Your trophy has been damaged. Renew it"
+msgstr ""
+
+#: .\quizz\templates\quizz\object_content\trophy_improvements.html:35
+#: .\quizz\templates\quizz\object_content\trophy_improvements.html:39
+#: .\quizz\templates\quizz\object_content\trophy_improvements.html:43
+#, python-format
+msgid "Try to get at least 80%% score"
+msgstr ""
+
+#: .\quizz\templates\quizz\object_content\trophy_improvements.html:37
+msgid "Try to play with the mode Normal"
+msgstr ""
+
+#: .\quizz\templates\quizz\object_content\trophy_improvements.html:41
+msgid "Try to play with the mode Error-free"
+msgstr ""
+
+#: .\quizz\templates\quizz\object_content\trophy_improvements.html:45
+#, python-format
+msgid "Try to get a 100%% score"
+msgstr ""
+
+#: .\quizz\templates\quizz\object_content\trophy_improvements.html:59
+msgid ""
+"Try to get the same score with a time limit of 60s to get an aquatic animal"
+msgstr ""
+
+#: .\quizz\templates\quizz\object_content\trophy_improvements.html:61
+msgid "Decrease the time limit down to 30s to get an aerial animal"
+msgstr ""
+
+#: .\quizz\templates\quizz\object_content\trophy_improvements.html:75
+msgid "Try to get the same score without hints to get a resourceful trophy"
+msgstr ""
+
+#: .\quizz\templates\quizz\object_content\trophy_improvements.html:85
+msgid "Try to get the same score with exact answers to get a meticulous trophy"
+msgstr ""
+
+#: .\quizz\templates\quizz\object_content\trophy_improvements.html:96
+msgid "Try to get the same score with exact answers to get a brilliant trophy"
+msgstr ""
+
+#: .\quizz\templates\quizz\object_content\trophy_improvements.html:108
+msgid "Try to get the same score without hints to get a brilliant trophy"
+msgstr ""
+
+#: .\quizz\templates\quizz\object_content\trophy_improvements.html:118
+msgid "Play with all the questions of"
+msgstr ""
+
+#: .\quizz\templates\quizz\object_content\trophy_improvements.html:118
+msgid "the lecture"
+msgstr ""
+
+#: .\quizz\templates\quizz\object_content\trophy_improvements.html:118
+msgid "the subject"
+msgstr ""
+
+#: .\quizz\templates\quizz\premium_offer.html:5
+msgid "Go premium"
+msgstr ""
+
+#: .\quizz\templates\quizz\premium_offer.html:6
+msgid ""
+" To use the AI-based tools of Brilliant Wings, you need a premium account."
+"<br />\n"
+"For more information, please contact us at <a href=\"mailto:"
+"contact@brilliant-wings.com\">contact@brilliant-wings.com</a>.\n"
+msgstr ""
+
+#: .\quizz\templates\quizz\quizz.html:5
+msgid "Current game"
+msgstr ""
+
+#: .\quizz\templates\quizz\register.html:8
+msgid ""
+"Signing up will transfer the trophies you earned, and the lectures and "
+"subjects you liked or discarded"
+msgstr ""
+
+#: .\quizz\templates\quizz\register.html:23
+msgid "Create an account"
+msgstr ""
+
+#: .\quizz\templates\quizz\register.html:41
+msgid "Username"
+msgstr ""
+
+#: .\quizz\templates\quizz\register.html:42
+msgid "Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only."
+msgstr ""
+
+#: .\quizz\templates\quizz\register.html:45
+msgid "Password"
+msgstr ""
+
+#: .\quizz\templates\quizz\register.html:46
+msgid "can’t be too similar to your other personal information."
+msgstr ""
+
+#: .\quizz\templates\quizz\register.html:47
+msgid "must contain at least 8 characters."
+msgstr ""
+
+#: .\quizz\templates\quizz\register.html:48
+msgid "can’t be a commonly used password."
+msgstr ""
+
+#: .\quizz\templates\quizz\register.html:49
+msgid "can’t be entirely numeric."
+msgstr ""
+
+#: .\quizz\templates\quizz\subject.html:5 .\quizz\views.py:257
+#: .\quizz\views.py:339 .\quizz\views.py:411 .\quizz\views.py:459
+msgid "Subject"
+msgstr ""
+
+#: .\quizz\templates\quizz\test.html:5
+msgid "Attempt"
+msgstr ""
+
+#: .\quizz\templates\quizz\trophy.html:9 .\quizz\views.py:1190
+msgid "Trophy"
+msgstr ""
+
+#: .\quizz\templates\quizz\trophy.html:29
+msgid "Included"
+msgstr ""
+
+#: .\quizz\utils.py:47
+msgid "Score Evolution"
+msgstr ""
+
+#: .\quizz\utils.py:304
+msgid "has been added successfully"
+msgstr ""
+
+#: .\quizz\utils.py:307 .\quizz\views.py:1222
+msgid "Amount of attempts"
+msgstr ""
+
+#: .\quizz\utils.py:308 .\quizz\views.py:1223
+msgid "Amount of successful attempts"
+msgstr ""
+
+#: .\quizz\utils.py:309
+msgid "My amount of attempts"
+msgstr ""
+
+#: .\quizz\utils.py:310
+msgid "My amount of successful attempts"
+msgstr ""
+
+#: .\quizz\utils.py:325
+msgid "The element has been successfully removed"
+msgstr ""
+
+#: .\quizz\views.py:110
+msgid ""
+"Discover Brilliant Wings, the ultimate platform to create, share, and "
+"practice quizzes. Enhance your learning experience with personalized quizzes "
+"and track your progress today!"
+msgstr ""
+
+#: .\quizz\views.py:116
+msgid "Contact Us"
+msgstr ""
+
+#: .\quizz\views.py:117
+msgid ""
+"Get in touch with the Brilliant Wings team. We're here to help with any "
+"questions or support you need."
+msgstr ""
+
+#: .\quizz\views.py:121
+msgid "Premium offer"
+msgstr ""
+
+#: .\quizz\views.py:122
+msgid ""
+"Unlock the full potential of Brilliant Wings with our Premium offer. Enjoy "
+"exclusive features, advanced quiz options, and enhanced learning tools to "
+"elevate your experience."
+msgstr ""
+
+#: .\quizz\views.py:138 .\quizz\views.py:188 .\quizz\views.py:1219
+msgid "Amount of subjects"
+msgstr ""
+
+#: .\quizz\views.py:139 .\quizz\views.py:189 .\quizz\views.py:258
+#: .\quizz\views.py:1220
+msgid "Amount of lectures"
+msgstr ""
+
+#: .\quizz\views.py:140 .\quizz\views.py:190 .\quizz\views.py:259
+#: .\quizz\views.py:341 .\quizz\views.py:1221
+msgid "Amount of questions"
+msgstr ""
+
+#: .\quizz\views.py:157 .\quizz\views.py:207 .\quizz\views.py:283
+msgid "Liked"
+msgstr ""
+
+#: .\quizz\views.py:160
+msgid ""
+"Explore our extensive subject catalog on Brilliant Wings. Discover a variety "
+"of subjects created by our community, containing lectures and questions to "
+"enhance your learning experience."
+msgstr ""
+
+#: .\quizz\views.py:205
+msgid "My Subjects"
+msgstr ""
+
+#: .\quizz\views.py:206
+msgid ""
+"Manage your subjects on Brilliant Wings. Create, edit, and organize your "
+"learning materials with ease. Start enhancing your knowledge today!"
+msgstr ""
+
+#: .\quizz\views.py:210
+msgid "Create your first subject in the other actions section!"
+msgstr ""
+
+#: .\quizz\views.py:256 .\quizz\views.py:338 .\quizz\views.py:410
+#: .\quizz\views.py:458
+msgid "User"
+msgstr ""
+
+#: .\quizz\views.py:260 .\quizz\views.py:342 .\quizz\views.py:415
+#: .\quizz\views.py:1038
+msgid "Creation date"
+msgstr ""
+
+#: .\quizz\views.py:261 .\quizz\views.py:343 .\quizz\views.py:416
+#: .\quizz\views.py:1039
+msgid "Last update"
+msgstr ""
+
+#: .\quizz\views.py:283
+msgid "Nom"
+msgstr ""
+
+#: .\quizz\views.py:283
+msgid "Discarded"
+msgstr ""
+
+#: .\quizz\views.py:290
+msgid "Add a lecture on this subject in the other actions section."
+msgstr ""
+
+#: .\quizz\views.py:359
+msgid ""
+"If the lecture is yours, add a question on this lecture in the other actions "
+"section."
+msgstr ""
+
+#: .\quizz\views.py:361
+msgid "Learn more about "
+msgstr ""
+
+#: .\quizz\views.py:361
+msgid " from the lecture "
+msgstr ""
+
+#: .\quizz\views.py:361
+msgid ""
+" on Brilliant Wings, and enhance your knowledge with engaging quizzes and "
+"educational resources."
+msgstr ""
+
+#: .\quizz\views.py:425 .\quizz\views.py:468
+msgid "Date"
+msgstr ""
+
+#: .\quizz\views.py:425
+msgid "Success"
+msgstr ""
+
+#: .\quizz\views.py:425 .\quizz\views.py:465 .\quizz\views.py:1036
+msgid "Hints"
+msgstr ""
+
+#: .\quizz\views.py:425 .\quizz\views.py:467 .\quizz\views.py:1037
+msgid "Similar answers"
+msgstr ""
+
+#: .\quizz\views.py:425 .\quizz\views.py:466
+msgid "Timer"
+msgstr ""
+
+#: .\quizz\views.py:427
+msgid "Question editing"
+msgstr ""
+
+#: .\quizz\views.py:428
+msgid "You did not practice this question yet."
+msgstr ""
+
+#: .\quizz\views.py:462
+msgid "Correct"
+msgstr ""
+
+#: .\quizz\views.py:463
+msgid "Expected answer"
+msgstr ""
+
+#: .\quizz\views.py:464
+msgid "Given answer"
+msgstr ""
+
+#: .\quizz\views.py:572
+msgid "Import subject"
+msgstr ""
+
+#: .\quizz\views.py:573
+msgid ""
+"Import a subject from an Excel file into Brilliant Wings. Easily upload your "
+"learning materials and start quizzing yourself today!"
+msgstr ""
+
+#: .\quizz\views.py:655
+msgid "Too late! It was"
+msgstr ""
+
+#: .\quizz\views.py:658
+msgid "is a good answer!"
+msgstr ""
+
+#: .\quizz\views.py:660
+msgid "is a wrong answer, it was"
+msgstr ""
+
+#: .\quizz\views.py:708
+msgid "Quiz Game"
+msgstr ""
+
+#: .\quizz\views.py:864
+msgid "Tout"
+msgstr ""
+
+#: .\quizz\views.py:937
+msgid "The quizz"
+msgstr ""
+
+#: .\quizz\views.py:937
+msgid "has been successfully created"
+msgstr ""
+
+#: .\quizz\views.py:976 .\quizz\views.py:1034
+msgid "Mode"
+msgstr ""
+
+#: .\quizz\views.py:977
+msgid "Current games"
+msgstr ""
+
+#: .\quizz\views.py:978
+msgid ""
+"Manage and track your ongoing quizzes with ease. View your current games, "
+"monitor progress, and continue your learning journey seamlessly."
+msgstr ""
+
+#: .\quizz\views.py:1033
+msgid "Remaining questions"
+msgstr ""
+
+#: .\quizz\views.py:1035
+msgid "Timer mode"
+msgstr ""
+
+#: .\quizz\views.py:1079
+msgid "Welcome"
+msgstr ""
+
+#: .\quizz\views.py:1083
+msgid "The registration form was not filled correctly"
+msgstr ""
+
+#: .\quizz\views.py:1087
+msgid ""
+"Join Brilliant Wings today and unlock a world of knowledge! Register now to "
+"create your personalized account and start your learning journey with our "
+"engaging quizzes and educational resources."
+msgstr ""
+
+#: .\quizz\views.py:1122 .\quizz\views.py:1218
+msgid "Login"
+msgstr ""
+
+#: .\quizz\views.py:1123
+msgid ""
+"Access your Brilliant Wings account and continue your learning journey. Log "
+"in now to create subjets, lectures and quizzes, track your progress and gain "
+"new trophies."
+msgstr ""
+
+#: .\quizz\views.py:1139
+msgid "You have been logged out."
+msgstr ""
+
+#: .\quizz\views.py:1144
+msgid "Your account has been successfully removed."
+msgstr ""
+
+#: .\quizz\views.py:1233
+msgid ""
+"Manage your Brilliant Wings account, track your learning progress, and view "
+"your earned trophies. Access your personalized dashboard to enhance your "
+"educational experience."
+msgstr ""
+
+#: .\quizz\views.py:1350
+msgid "Générer"
+msgstr ""
+
+#: .\quizz\views.py:1350
+msgid "questions-réponses "
+msgstr ""
+
+#: .\quizz\views.py:1352
+msgid "sur le thème de"
+msgstr ""
+
+#: .\quizz\views.py:1353
+msgid "avec des réponses de maximum"
+msgstr ""
+
+#: .\quizz\views.py:1353
+msgid "caractères."
+msgstr ""
+
+#: .\quizz\views.py:1353
+msgid "Niveau de difficulté"
+msgstr ""
+
+#: .\quizz\views.py:1353
+msgid "Sous la forme suivante :"
+msgstr ""
+
+#: .\quizz\views.py:1393
+msgid "Génère un cours de 1000 caractères maximum sur "
+msgstr ""

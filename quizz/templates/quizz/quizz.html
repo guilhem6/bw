@@ -1,0 +1,17 @@
+{% extends 'quizz/base.html' %}
+{% load i18n %}
+{% block content %}
+
+<h2><i class="bi bi-controller"></i> {%trans "Current game"%} - {{object.name}}</h2>
+
+{% include 'quizz/object.html' %}
+{% if expected_trophies %}
+<h3>Expected trophies</h3>
+<div class="trophy-row expected-trophies position-relative" style="justify-content: flex-start;">
+        {% for trophy in expected_trophies %}
+            {% include 'quizz/object_content/trophy_display_2.html' %}
+        {% endfor %}
+</div>
+{% endif %}
+{% endblock %}
+

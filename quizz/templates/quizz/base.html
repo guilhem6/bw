@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang={{request.LANGUAGE_CODE}}>
+    <head>
+        {% load i18n %}
+        {%load static%}
+        <link rel="stylesheet" href="{% static 'quizz/style.css' %}">
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <script src="{% static 'quizz/script.js' %}"></script>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/css/bootstrap.min.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.min.js"></script>
+        <link rel="icon" href="{% static 'quizz/icon/bw_icon.png' %}">
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>{% if title %} Brilliant Wings - {{title}} {% else %} Brilliant Wings {% endif %}</title>
+        {% if meta_description %}<meta name="description" content="{{ meta_description}}">{% endif %}
+        <link rel="canonical" href="https://brilliant-wings.com{{ request.path }}">
+    </head>
+    <body class="{% if request.dark_mode %}dark-mode{% else %}light-mode{% endif %}">
+        <div id="top-banner">
+    
+        <nav class="navbar navbar-expand-lg" style="background-color:rgb(1, 29, 39);">
+              <div class="navbar-header" >
+                 <!-- bouton hamburger mobile -->
+                <span class="mb-0 navbar-toggle" style="font-size:25px;">
+                    &nbsp;<i class="bi bi-list"></i>
+                    <img style="height: 45px;" src="{% static 'quizz/svg/logo/brilliant_wings.png' %}"></a>
+                </span>
+            </div>
+            <div class="navbar-toggling">
+            <div class="navbar-menu container">
+                
+                
+                <ul class="navbar-nav flex-md-row" style="align-items: center">
+                    <div class="bwtitle">
+                    <a href="{% url 'index' %}" style="text-decoration: none; color: inherit; " >
+                    <img style="height: 80px;" src="{% static 'quizz/svg/logo/brilliant_wings.png' %}"></a>
+                    </div>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'index' %}">
+                            <i class="bi bi-house"></i> {% trans "Home" %} &nbsp;
+                        </a>
+                    </li>
+                    {% if user.is_authenticated %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'subjects' %}">
+                            <i class="bi bi-bookshelf"></i> {% trans "My subjects" %} &nbsp;
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'import_excel' %}">
+                            <i class="bi bi-file-earmark-arrow-up"></i> {% trans "Import" %} &nbsp;
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'quizzes' %}">
+                            <i class="bi bi-play-circle"></i> {% trans "Games" %} &nbsp;
+                        </a>
+                    </li>
+                    {% else %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'login' %}">
+                            <i class="bi bi-box-arrow-in-right"></i> {% trans "Sign in" context "menu" %} &nbsp;
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'register' %}">
+                            <i class="bi bi-person-plus"></i> {% trans "Sign up" %}&nbsp;
+                        </a>
+                    </li>
+                    {% endif %}
+                    
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'catalogue' %}">
+                            <i class="bi bi-book"></i> {% trans "Catalog" %}&nbsp;
+                        </a>
+            
+                    {% if user.is_authenticated %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'account' %}">
+                            <i class="bi bi-person-circle"></i> {% trans "My account" %}&nbsp;
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'settings' %}">
+                            <i class="bi bi-gear"></i> {% trans "Settings" %}&nbsp;
+                        </a>
+                    </li>
+                    {% endif %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'contact' %}">
+                            <i class="bi bi-envelope"></i> {% trans "Contact" %}
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            </div>
+        </nav>
+        </div>
+        <main class="container mt-4">
+            {% if messages %}
+            {% for message in messages %}
+            <div id="popup" class="popup popup-message {% if message.tags == 'success' %}success{% else %}error{% endif %}">
+                {{ message }}
+            </div>
+            {% endfor %}
+            {% endif %}
+            {% if popup_image %}
+            <img class="popup popup-image" src="{{ popup_image.image.url }}" alt="Popup image" style="max-width:300px;max-height:300px;">
+            {% endif %}
+            {% block content %}
+            {% endblock %}
+        </main>
+        <footer class="text-center text-lg-start mt-4" style="background-color:rgb(1, 29, 39); color:white; padding:10px;">
+            <div class="text-center p-3">
+                © 2026 Brilliant Wings. {% trans "Find us as well on other media!" %} &nbsp;<a href="https://www.youtube.com/channel/UCTs0zA-BeFWl50_c50yDUBQ"><i class="bi bi-youtube"></i></a> &nbsp; <a href="https://www.instagram.com/brilliant.wings/"><i class="bi bi-instagram"></i></a>&nbsp; <a href="https://www.tiktok.com/@brilliant.wings"><i class="bi bi-tiktok"></i></a>
+    </body>
+</html>

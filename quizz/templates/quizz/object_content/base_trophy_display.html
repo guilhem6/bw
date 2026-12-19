@@ -1,0 +1,22 @@
+{% load static %}
+
+{% if trophy.trophy %}
+<div class="svg-hover"></div>
+{% endif %}
+<img class="svg svg-base" src="{% static trophy.baseurl %}" alt="Trophy base" style="z-index:0"/>
+
+<img class="svg svg-animal {{trophy.trophy_type}}" src="{% static trophy.animalurl %}" alt="Trophy animal"/>
+<img class="svg svg-level {{trophy.trophy_type}}-border" src="{% static trophy.levelurl %}" alt="Trophy level"/>
+<img class="svg svg-habitat {{trophy.trophy_type}}-border" src="{% static trophy.habitaturl %}" alt="Trophy habitat"/>
+<img class="svg svg-completion {{trophy.trophy_type}}-border" src="{% static trophy.completeurl %}" alt="Trophy completion"/>
+{% if trophy.imageurl %}
+<img class="trophy-image trophy-image-{{trophy.trophy_type}}" src="{{ trophy.imageurl }}" alt="Trophy image"/>
+{% endif %}
+{% if trophy.trophy and not trophy.trophy.mode.current %}
+{% with 'quizz/svg/damaged_light_'|add:trophy.trophy_type|add:'.svg' as damaged_path %}
+<img class="svg svg-light" src="{% static damaged_path %}" />
+{% endwith %}
+{% else %}
+<img class="svg svg-light" src="{% static 'quizz/svg/light.svg' %}" />
+{% endif %}
+
